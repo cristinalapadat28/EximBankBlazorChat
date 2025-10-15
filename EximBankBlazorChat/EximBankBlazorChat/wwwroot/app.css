@@ -6,16 +6,18 @@
     --color-light: #ffffff;
 }
 
-/* Buton plutitor */
+/* -------------------------------
+   🔵 Buton plutitor
+--------------------------------*/
 .chat-widget {
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-light);
+    background: #0057a4;
+    color: #fff;
     border: none;
     border-radius: 25px;
-    padding: 12px 20px;
+    padding: 12px 22px;
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
@@ -26,10 +28,13 @@
 
     .chat-widget:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(90deg, #004b8d 0%, #0091d9 100%);
     }
 
-/* Fereastra principală */
+/* -------------------------------
+   💬 Fereastra principală
+--------------------------------*/
 .chat-window {
     flex-direction: column;
     position: fixed;
@@ -55,35 +60,51 @@
         pointer-events: auto;
     }
 
-/* Header */
+/* -------------------------------
+   🧩 HEADER - curat și aliniat
+--------------------------------*/
 .chat-header {
-    background: var(--color-primary);
-    color: var(--color-light);
-    padding: 14px 18px;
+    font-size:12px;
+    background: #ffffff;
+    color: #0057a4;
+    padding: 12px 16px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     font-weight: 600;
-    font-size: 15px;
+    border-bottom: 1px solid #dce3ed;
 }
 
-    .chat-header img {
-        height: 22px;
-        filter: brightness(0) invert(1);
-    }
-
-#closeChat {
-    cursor: pointer;
-    font-size: 18px;
-    font-weight: bold;
-    transition: 0.2s;
+.chat-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-    #closeChat:hover {
-        color: #e6e6e6;
+    .chat-header-left img {
+        height: 26px;
+        filter: none;
     }
 
-/* Corpul chatului */
+.chat-header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+    .chat-header-buttons span {
+        cursor: pointer;
+        color: #555;
+        transition: all 0.2s;
+    }
+
+        .chat-header-buttons span:hover {
+            color: #0057a4;
+        }
+
+/* -------------------------------
+   💬 Corpul chatului
+--------------------------------*/
 .chat-body {
     flex: 1;
     padding: 16px;
@@ -94,7 +115,9 @@
     gap: 12px;
 }
 
-/* Mesaje */
+/* -------------------------------
+   💭 Mesaje
+--------------------------------*/
 .message {
     padding: 10px 14px;
     border-radius: 14px;
@@ -117,7 +140,9 @@
     border-bottom-right-radius: 4px;
 }
 
-/* Input */
+/* -------------------------------
+   ✍️ Input
+--------------------------------*/
 .chat-input {
     display: flex;
     border-top: 1px solid #ddd;
@@ -135,7 +160,7 @@
     }
 
     .chat-input button {
-        background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        background: #0057a4;
         color: #fff;
         border: none;
         border-radius: 50%;
@@ -145,7 +170,9 @@
         cursor: pointer;
     }
 
-/* Butoane rapide */
+/* -------------------------------
+   ⚡ Butoane rapide
+--------------------------------*/
 .quick-replies {
     display: flex;
     flex-direction: column;
@@ -169,23 +196,38 @@
         background: var(--color-secondary);
     }
 
-/* 🌙 DARK MODE - doar în interiorul chatului */
+/* -------------------------------
+   🌙 DARK MODE (doar în interior)
+--------------------------------*/
 .chat-window.dark {
-    background-color: #152238;
+    background-color: #0f1d30;
     border: 1px solid #1e3a5f;
+    color: #e2e8f0;
 }
 
+    /* păstrăm brandingul EximBank */
     .chat-window.dark .chat-header {
-        background: linear-gradient(90deg, #004b8d, #0079c7);
+        background: #ffffff;
+        color: #0057a4;
+        border-bottom: 1px solid #1e3a5f;
     }
 
+    .chat-window.dark .chat-header-buttons span {
+        color: #444;
+    }
+
+        .chat-window.dark .chat-header-buttons span:hover {
+            color: #0079c7;
+        }
+
+    /* restul componentelor */
     .chat-window.dark .chat-body {
         background-color: #0f1d30;
     }
 
     .chat-window.dark .bot {
-        background: #223349;
-        color: #e2e8f0;
+        background: #1f2f46;
+        color: #e8f3fb;
     }
 
     .chat-window.dark .user {
@@ -213,7 +255,7 @@
         }
 
     .chat-window.dark .quick-reply {
-        background: #0075c7;
+        background: #0057a4;
         color: white;
     }
 

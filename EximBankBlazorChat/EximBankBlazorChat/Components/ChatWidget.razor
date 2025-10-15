@@ -10,14 +10,15 @@
 <!-- Fereastra principală -->
 <div class="chat-window @(showChat ? "visible" : "")">
     <div class="chat-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-            <img src="https://www.eximbank.ro/wp-content/themes/eximbank/assets/imgs/eximbank-logo.svg" alt="EximBank" />
+        <div class="chat-header-left">
+            <img src="https://www.eximbank.ro/wp-content/themes/eximbank/assets/imgs/eximbank-logo.svg"
+                 alt="Exim – Banca Romaneasca" />
             <span>Exi – Asistentul EximBank</span>
         </div>
         <div class="chat-header-buttons">
-            <span id="newChat" @onclick="ResetChat">↻</span>
-            <span id="darkMode" @onclick="ToggleTheme">🌙</span>
-            <span id="closeChat" @onclick="ToggleChat">×</span>
+            <span id="newChat" @onclick="ResetChat" title="Reîncepe conversația">🔄</span>
+            <span id="darkMode" @onclick="ToggleTheme" title="Comută modul luminos/întunecat">🌙</span>
+            <span id="closeChat" @onclick="ToggleChat" title="Închide chatul">✖️</span>
         </div>
     </div>
 
@@ -39,7 +40,7 @@
 
     <div class="chat-input">
         <input @bind="userInput" @bind:event="oninput" placeholder="Scrie întrebarea ta..." @onkeydown="HandleEnter" />
-        <button @onclick="SendMessage">➤</button>
+        <button @onclick="SendMessage" title="Trimite mesajul">➤</button>
     </div>
 </div>
 
