@@ -1,7 +1,9 @@
-﻿body {
-    font-family: 'Open Sans', Arial, sans-serif;
-    background: #f5f7fa;
-    margin: 0;
+﻿:root {
+    --color-primary: #0057a4;
+    --color-secondary: #009fe3;
+    --color-bg: #f5f5f5;
+    --color-text: #00335d;
+    --color-light: #ffffff;
 }
 
 /* Buton plutitor */
@@ -9,22 +11,22 @@
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: linear-gradient(90deg, #004b8d 0%, #009ec4 100%);
-    color: #fff;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    color: var(--color-light);
     border: none;
-    border-radius: 28px;
-    padding: 14px 22px;
+    border-radius: 25px;
+    padding: 12px 20px;
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
     transition: all 0.2s ease-in-out;
     z-index: 1000;
 }
 
     .chat-widget:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
     }
 
 /* Fereastra principală */
@@ -33,14 +35,13 @@
     position: fixed;
     bottom: 90px;
     right: 30px;
-    width: 380px;
+    width: 390px;
     height: 560px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    background: var(--color-light);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     overflow: hidden;
     border: 1px solid #dce3ed;
-    z-index: 999;
     opacity: 0;
     transform: translateY(30px);
     pointer-events: none;
@@ -54,17 +55,10 @@
         pointer-events: auto;
     }
 
-    .chat-window.hidden {
-        display: flex;
-        opacity: 0;
-        transform: translateY(30px);
-        pointer-events: none;
-    }
-
 /* Header */
 .chat-header {
-    background: linear-gradient(90deg, #004b8d 0%, #009ec4 100%);
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-light);
     padding: 14px 18px;
     display: flex;
     justify-content: space-between;
@@ -93,11 +87,34 @@
 .chat-body {
     flex: 1;
     padding: 16px;
-    background: #f8fafc;
+    background: var(--color-bg);
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+/* Mesaje */
+.message {
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 75%;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.bot {
+    background: #e8f3fb;
+    align-self: flex-start;
+    color: var(--color-text);
+    border-bottom-left-radius: 4px;
+}
+
+.user {
+    background: var(--color-primary);
+    align-self: flex-end;
+    color: #fff;
+    border-bottom-right-radius: 4px;
 }
 
 /* Input */
@@ -118,7 +135,7 @@
     }
 
     .chat-input button {
-        background: linear-gradient(90deg, #004b8d 0%, #009ec4 100%);
+        background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
         color: #fff;
         border: none;
         border-radius: 50%;
@@ -127,29 +144,6 @@
         margin-left: 8px;
         cursor: pointer;
     }
-
-/* Mesaje */
-.message {
-    padding: 10px 14px;
-    border-radius: 14px;
-    max-width: 75%;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-.bot {
-    background: #e8f3fb;
-    align-self: flex-start;
-    color: #00335d;
-    border-bottom-left-radius: 4px;
-}
-
-.user {
-    background: linear-gradient(90deg, #004b8d 0%, #009ec4 100%);
-    align-self: flex-end;
-    color: #fff;
-    border-bottom-right-radius: 4px;
-}
 
 /* Butoane rapide */
 .quick-replies {
@@ -160,7 +154,7 @@
 }
 
 .quick-reply {
-    background: #004b8d;
+    background: var(--color-primary);
     color: #fff;
     border: none;
     border-radius: 20px;
@@ -172,5 +166,57 @@
 }
 
     .quick-reply:hover {
-        background: #006cc0;
+        background: var(--color-secondary);
     }
+
+/* 🌙 DARK MODE - doar în interiorul chatului */
+.chat-window.dark {
+    background-color: #152238;
+    border: 1px solid #1e3a5f;
+}
+
+    .chat-window.dark .chat-header {
+        background: linear-gradient(90deg, #004b8d, #0079c7);
+    }
+
+    .chat-window.dark .chat-body {
+        background-color: #0f1d30;
+    }
+
+    .chat-window.dark .bot {
+        background: #223349;
+        color: #e2e8f0;
+    }
+
+    .chat-window.dark .user {
+        background: linear-gradient(90deg, #0057a4, #009fe3);
+        color: #fff;
+    }
+
+    .chat-window.dark .chat-input {
+        background-color: #162234;
+        border-top: 1px solid #2c3e50;
+    }
+
+        .chat-window.dark .chat-input input {
+            background-color: #1e2b3c;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+            .chat-window.dark .chat-input input::placeholder {
+                color: #a0aec0;
+            }
+
+        .chat-window.dark .chat-input button {
+            background: linear-gradient(90deg, #0067b1, #00a7e1);
+        }
+
+    .chat-window.dark .quick-reply {
+        background: #0075c7;
+        color: white;
+    }
+
+        .chat-window.dark .quick-reply:hover {
+            background: #009fe3;
+        }
