@@ -1,0 +1,103 @@
+﻿@using Microsoft.AspNetCore.Components.Web
+@rendermode InteractiveServer
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+<!-- Buton plutitor -->
+<button class="chat-widget" @onclick="ToggleChat">💬 Chat cu EximBank</button>
+
+<!-- Fereastra principală -->
+<div class="chat-window @(showChat ? "visible" : "")">
+    <div class="chat-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+            <img src="https://www.eximbank.ro/wp-content/themes/eximbank/assets/imgs/eximbank-logo.svg" alt="EximBank" />
+            <span>Exi – Asistentul EximBank</span>
+        </div>
+        <span id="closeChat" @onclick="ToggleChat">×</span>
+    </div>
+
+    <div class="chat-body">
+        @foreach (var msg in messages)
+        {
+            <div class="message @(msg.IsUser ? "user" : "bot")">@((MarkupString)msg.Text)</div>
+        }
+
+        @if (showQuickReplies)
+        {
+            <div class="quick-replies">
+                <button class="quick-reply" @onclick="@(() => SendQuick("Persoane juridice"))">Persoane juridice</button>
+                <button class="quick-reply" @onclick="@(() => SendQuick("Persoane fizice"))">Persoane fizice</button>
+                <button class="quick-reply" @onclick="@(() => SendQuick("Fonduri de stat"))">Fonduri de stat</button>
+            </div>
+        }
+    </div>
+
+    <div class="chat-input">
+        <input @bind="userInput" @bind:event="oninput"
+               placeholder="Scrie întrebarea ta..." @onkeydown="HandleEnter" />
+        <button @onclick="SendMessage">➤</button>
+    </div>
+</div>
+
+@code {
+    bool showChat = false;
+    bool showQuickReplies = true;
+    string userInput = "";
+
+    List<Message> messages = new()
+    {
+        new Message { Text = "Bună! Eu sunt <b>Exi</b>, asistentul tău virtual EximBank.<br/>Cu ce te pot ajuta astăzi?", IsUser = false }
+    };
+
+    void ToggleChat() => showChat = !showChat;
+
+    async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(userInput))
+            return;
+
+        messages.Add(new Message { Text = userInput, IsUser = true });
+
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/chat", new { text = userInput });
+            var result = await response.Content.ReadFromJsonAsync<ChatResponse>();
+
+            messages.Add(new Message
+            {
+                Text = result?.Reply ?? "Eroare la server. 😞",
+                IsUser = false
+            });
+        }
+        catch
+        {
+            messages.Add(new Message { Text = "Eroare de conexiune la server.", IsUser = false });
+        }
+
+        userInput = "";
+        showQuickReplies = false;
+    }
+
+    async Task SendQuick(string text)
+    {
+        userInput = text;
+        await SendMessage();
+    }
+
+    async Task HandleEnter(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            await SendMessage();
+    }
+
+    class Message
+    {
+        public string Text { get; set; } = "";
+        public bool IsUser { get; set; }
+    }
+
+    class ChatResponse
+    {
+        public string Reply { get; set; } = "";
+    }
+}
